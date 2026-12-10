@@ -37,6 +37,12 @@ Interview answers include the active question ID so a repeated submission can re
 4. Check `/api/health`, then exercise a login and a short demo workflow. Back up and restore-test your MongoDB deployment before accepting student data.
 5. Keep a single API process for the current architecture. An interrupted job shows a retry action in the activity center.
 
+### Deploy the GitHub repository to Render
+
+Import the root `render.yaml` as a Render Blueprint. It builds the React app and FastAPI service into one Docker image, with one API worker and the frontend and API on the same HTTPS origin. The Blueprint creates a signing secret and asks for `MONGO_URL` in the Render dashboard. Connect an authenticated MongoDB database and allow the Render service's outbound addresses at the database provider.
+
+Render supplies the default public origin. If you use a custom domain, set `WEB_ORIGINS` to the exact HTTPS origin or comma-separated origins. After the service starts, check `/api/health` and use **Explore live demo** to verify the interview, roadmap, and Agent Activity flow.
+
 ## Current limits
 
 - PDF extraction requires selectable text. Scanned pages need OCR before upload.
